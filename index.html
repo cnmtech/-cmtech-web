@@ -55,6 +55,10 @@
   --coral:#FF6F5E;
   --coral-2:#E8513F;
   --sun:#FFF4D2;
+  /* 회사소개서(profile) 3·4쪽과 같은 오션 팔레트 — 등록·면허 / 회사연혁 / 조직도 */
+  --sea:#154C78;
+  --sea-3:#1E6694;
+  --mist:#A9CBE5;
 
   --bg:#F7FCFF;
   --bg-2:#FFFFFF;
@@ -323,6 +327,9 @@ body.menu-open{overflow:hidden}
 .sec-head p{margin:16px 0 0;color:var(--ink-2);font-size:1rem;max-width:38em;word-break:keep-all;overflow-wrap:break-word}
 /* 회사소개·사업분야 리드: 데스크톱·태블릿에서 의도한 줄 수대로 보이도록 폭 제한 해제 (모바일은 화면 폭대로 자연 줄바꿈) */
 #about .sec-head p,#business .sec-head p{max-width:none}
+/* 회사소개(01) 머리 라벨 — 회사소개서와 같은 Pretendard 700 · 영문 자간 .2em */
+#about .sec-head__label{font-family:var(--font-sans);font-weight:700;letter-spacing:.2em}
+#about .sec-head__label span{font-family:var(--font-sans);font-weight:700;letter-spacing:.04em}
 
 /* ── about ────────────────────────────────── */
 .about__grid{display:grid;gap:clamp(28px,4vw,54px);grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);margin-top:clamp(30px,4vw,48px);align-items:start}
@@ -359,57 +366,121 @@ body.menu-open{overflow:hidden}
 .profile__pdf:hover{border-color:rgba(3,105,161,.5);background:#fff;box-shadow:0 10px 22px -20px rgba(6,55,84,.8)}
 .profile__pdf svg{width:15px;height:15px;flex:0 0 auto}
 
-.lic{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:clamp(34px,4.6vw,54px)}
+/* ── 등록·면허 — 회사소개서 3쪽 .lic__card 양식 ─────────────────────
+   좌측 오션 그라데이션 포인트 바 · 화이트→연블루 바탕 카드 · Pretendard 700 영문 라벨 · 등록번호 배지 */
+.licwrap{margin-top:clamp(34px,4.6vw,54px)}
+.lic{display:grid;gap:clamp(12px,1.5vw,18px);grid-template-columns:repeat(3,minmax(0,1fr))}
 .lic__card{
-  position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;
-  padding:20px 22px 20px 24px;overflow:hidden;
-  box-shadow:0 1px 2px rgba(7,45,70,.04), 0 16px 30px -28px rgba(7,45,70,.5);
+  position:relative;overflow:hidden;border-radius:14px;
+  padding:clamp(18px,2.2vw,24px) clamp(16px,2.2vw,24px) clamp(18px,2.2vw,22px) clamp(20px,2.4vw,28px);
+  background:linear-gradient(165deg,#FFFFFF 0%,#EAF5FD 100%);
+  border:1px solid var(--mist);
+  box-shadow:0 1px 2px rgba(7,45,70,.04), 0 16px 30px -26px rgba(7,45,70,.42);
 }
-.lic__card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--sky-2),var(--ocean))}
-.lic__k{font-family:var(--font-narrow);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
-.lic__t{margin-top:7px;font-size:1rem;font-weight:700;letter-spacing:-0.02em}
-.lic__d{margin-top:4px;font-family:var(--font-mono);font-size:.78rem;color:var(--ink-2);word-break:keep-all}
+.lic__card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:14px 0 0 14px;
+  background:linear-gradient(180deg,#154C78 0%,#2A7FB5 60%,#56B7DE 100%)}
+.lic__k{font-family:var(--font-sans);font-size:.7rem;font-weight:700;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--sea-3)}
+.lic__t{margin-top:8px;font-size:clamp(1rem,1.2vw,1.08rem);font-weight:700;letter-spacing:-0.01em;line-height:1.36;color:#082539;word-break:keep-all}
+.lic__d{display:inline-flex;align-items:center;max-width:100%;margin-top:12px;padding:5px 12px;border-radius:999px;
+  background:rgba(2,132,199,.07);border:1px solid rgba(2,132,199,.2);
+  font-family:var(--font-sans);font-size:.84rem;font-weight:500;letter-spacing:-0.005em;line-height:1.35;color:var(--sea);
+  word-break:keep-all;font-variant-numeric:tabular-nums}
 
+/* 블록 제목 — 회사소개서 3·4쪽 block-t (한글 제목 + Pretendard 600 영문 라벨 + 옅은 블루 라인) */
+.lic__title,.tl__title,.org__title{margin:0 0 20px;display:flex;align-items:baseline;gap:10px;
+  font-family:var(--font-sans);font-size:1.06rem;font-weight:700;letter-spacing:-0.015em;line-height:1.35;color:var(--ink)}
+.lic__title span,.tl__title span,.org__title span{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--sea-3);white-space:nowrap}
+.lic__title::after,.tl__title::after,.org__title::after{content:"";flex:1;align-self:center;height:1px;background:linear-gradient(90deg,#8FBBDB,rgba(143,187,219,.25))}
+
+/* ── 회사연혁 — 회사소개서 4쪽 가로 타임라인 ───────────────────────
+   그라데이션 연결선 + 링 노드(Pretendard 700 날짜), 최신 항목은 코랄 링. ≤700px 에서는 세로 타임라인 */
 .tl{margin-top:clamp(40px,5vw,64px)}
-.tl__title{font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;margin:0 0 20px;display:flex;align-items:center;gap:10px}
-.tl__title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(3,105,161,.22),rgba(3,105,161,0))}
-.tl ol{list-style:none;margin:0;padding:0;display:grid;gap:0;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
-@media (max-width:860px){.tl ol{grid-template-columns:1fr;border-top:0}}
-.tl li{position:relative;padding:22px 22px 4px 0;min-width:0}
-@media (max-width:860px){.tl li{padding:0 0 0 26px;border-left:1px solid var(--line);padding-bottom:22px}}
-.tl li::before{
-  content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;
-  background:#fff;border:2px solid var(--ocean-2);box-shadow:0 0 0 3px rgba(2,132,199,.1);
+.tl ol{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tl ol::before{content:"";position:absolute;left:9px;right:0;top:8px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#154C78 0%,#2A7FB5 58%,#3FC0B4 100%)}
+.tl li{position:relative;min-width:0;padding:44px clamp(12px,1.5vw,24px) 0 0}
+.tl li::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;
+  background:#fff;border:4px solid var(--sea-3);box-shadow:0 0 0 6px rgba(56,160,220,.24)}
+.tl li:last-child::before{border-color:var(--coral);box-shadow:0 0 0 6px rgba(255,111,94,.16)}
+.tl__date{font-family:var(--font-sans);font-size:clamp(1.06rem,1.34vw,1.22rem);font-weight:700;letter-spacing:-0.01em;line-height:1.2;color:var(--sea);font-variant-numeric:tabular-nums}
+.tl__desc{margin-top:10px;font-size:.95rem;color:#31556E;line-height:1.62;word-break:keep-all}
+@media (max-width:1023px){.lic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+  .lic{grid-template-columns:1fr}
+  .tl ol{grid-template-columns:1fr}
+  .tl ol::before{display:none}
+  .tl li{padding:0 0 26px 34px}
+  .tl li:last-child{padding-bottom:0}
+  .tl li::before{top:2px;width:16px;height:16px;box-shadow:0 0 0 5px rgba(56,160,220,.24)}
+  .tl li:last-child::before{box-shadow:0 0 0 5px rgba(255,111,94,.16)}
+  .tl li::after{content:"";position:absolute;left:7px;top:10px;bottom:-10px;width:2px;border-radius:1px;background:#2A7FB5}
+  .tl li:nth-child(1)::after{background:linear-gradient(180deg,#154C78,#1E6694)}
+  .tl li:nth-child(2)::after{background:linear-gradient(180deg,#1E6694,#2A7FB5)}
+  .tl li:nth-child(3)::after{background:linear-gradient(180deg,#2A7FB5,#38A7C0)}
+  .tl li:nth-child(4)::after{background:linear-gradient(180deg,#38A7C0,#3FC0B4)}
+  .tl li:last-child::after{display:none}
+  .tl__date{font-size:1.08rem}
+  .tl__desc{margin-top:5px;font-size:.92rem}
 }
-@media (max-width:860px){.tl li::before{top:6px;left:-5px}}
-.tl__date{font-family:var(--font-mono);font-size:.8rem;color:var(--ocean);letter-spacing:-0.02em}
-.tl__desc{margin-top:8px;font-size:.9rem;color:var(--ink-2);line-height:1.6;word-break:keep-all}
 
 .org{margin-top:clamp(40px,5vw,64px)}
-.org__title{font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;margin:0 0 20px;display:flex;align-items:center;gap:10px}
-.org__title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(3,105,161,.22),rgba(3,105,161,0))}
-.org__chart{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:clamp(26px,4vw,44px) clamp(14px,3vw,32px);box-shadow:var(--shadow)}
-.org__chart{--g:clamp(10px,2.4vw,34px)}
-.org__top{display:flex;justify-content:center}
-.org__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);align-items:start}
-.org__node{
-  border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-align:center;
-  font-size:.92rem;font-weight:650;letter-spacing:-0.02em;background:#F4FBFF;
-  width:100%;max-width:240px;justify-self:center;
+.org__chart{
+  position:relative;overflow:hidden;--g:clamp(12px,2.4vw,28px);
+  background:linear-gradient(158deg,#CBE4F7 0%,#DEEDFA 52%,#D3E8F7 100%);
+  border:1px solid rgba(10,60,95,.12);border-radius:18px;
+  padding:clamp(26px,3.2vw,40px) clamp(16px,3vw,34px) clamp(28px,3.4vw,42px);
+  box-shadow:var(--shadow);
 }
-.org__node--top{border-color:rgba(2,132,199,.4);background:linear-gradient(180deg,rgba(14,165,233,.13),rgba(34,195,180,.06));color:var(--ink);max-width:240px;padding-inline:34px}
-.org__node small{display:block;font-size:.7rem;font-weight:500;color:var(--ink-3);margin-top:4px;letter-spacing:0;font-family:var(--font-mono)}
-.org__trunk{width:1px;height:22px;background:var(--line);margin:0 auto}
-.org__bus{width:calc((200% + 2 * var(--g)) / 3);height:1px;background:var(--line);margin:0 auto}
-.org__leads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
-.org__leads i{display:block;width:1px;height:22px;background:var(--line);justify-self:center}
+.org__chart::after{
+  content:"";position:absolute;left:-60px;bottom:-90px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(75,166,212,.22) 0%,rgba(75,166,212,0) 70%);pointer-events:none;
+}
+.org__top{position:relative;z-index:1;display:flex;justify-content:center}
+.org__ceo{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  background:linear-gradient(135deg,#154C78 0%,#1B5E8E 48%,#2A7FB5 100%);
+  color:#fff;padding:15px 52px 16px;border-radius:13px;
+  box-shadow:0 10px 24px rgba(21,76,120,.24);
+}
+.org__badge{font-family:var(--font-sans);font-size:.7rem;font-weight:700;letter-spacing:.24em;line-height:1;color:rgba(226,242,252,.85)}
+.org__ceo b{font-size:1.22rem;font-weight:750;letter-spacing:.04em;line-height:1.2}
+.org__stem{position:relative;z-index:1;width:1.5px;height:clamp(16px,2.2vw,26px);background:linear-gradient(180deg,#2A7FB5,#6FA5CA);margin:0 auto}
+.org__bus{position:relative;z-index:1;width:100%;height:clamp(16px,2.2vw,26px)}
+.org__bus::before{content:"";position:absolute;left:calc(16.6667% - var(--g) / 3);right:calc(16.6667% - var(--g) / 3);top:0;height:1.5px;background:#6FA5CA}
+.org__bus i{position:absolute;top:0;width:1.5px;height:100%;background:#6FA5CA;transform:translateX(-50%)}
+.org__bus i:nth-child(1){left:calc(16.6667% - var(--g) / 3)}
+.org__bus i:nth-child(2){left:50%}
+.org__bus i:nth-child(3){left:calc(83.3333% + var(--g) / 3)}
+.org__bus span{position:absolute;top:-4px;width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid #3F86B5;transform:translateX(-50%);box-sizing:border-box}
+.org__bus span:nth-of-type(1){left:calc(16.6667% - var(--g) / 3)}
+.org__bus span:nth-of-type(2){left:50%}
+.org__bus span:nth-of-type(3){left:calc(83.3333% + var(--g) / 3)}
+.org__row{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);width:100%;align-items:stretch}
+.org__node{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  min-width:0;background:#fff;border:1px solid rgba(10,60,95,.12);border-radius:14px;
+  padding:26px 16px 22px;text-align:center;overflow:hidden;
+  box-shadow:0 3px 10px rgba(21,76,120,.10);
+}
+.org__node::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#164B73 0%,#2A7FB5 58%,#56B7DE 100%)}
+.org__node--mid{background:linear-gradient(170deg,#FFFFFF 0%,#D9EDFB 100%);border-color:#9CC4E3}
+.org__ic{
+  width:44px;height:44px;margin:0 0 13px;border-radius:12px;display:grid;place-items:center;
+  color:var(--ocean);background:linear-gradient(150deg,#D2E8F9,#F0F8FE);border:1px solid #A2C8E4;
+}
+.org__ic svg{width:25px;height:25px}
+.org__en{font-family:var(--font-sans);font-size:.68rem;font-weight:700;letter-spacing:.18em;line-height:1.3;color:#3B7AA2}
+@media (min-width:701px) and (max-width:1023px){.org__en{min-height:2.6em}}
+.org__name{margin:6px 0 0;font-size:1.08rem;font-weight:750;letter-spacing:-.01em;line-height:1.35;color:var(--ink);word-break:keep-all}
+.org__role{margin:5px 0 0;font-size:.8rem;font-weight:500;letter-spacing:.02em;line-height:1.4;color:var(--ink-3)}
 @media (max-width:700px){
+  .org__chart{--g:14px;padding:24px 16px 26px}
+  .org__ceo{width:100%;max-width:300px;padding:14px 20px 15px}
   .org__row{grid-template-columns:1fr;gap:0}
-  .org__node,.org__node--top{max-width:none;padding-inline:16px}
-  .org__bus,.org__leads{display:none}
-  .org__trunk{height:22px}
-  .org__row .org__node{position:relative;margin-top:22px}
-  .org__row .org__node::before{content:"";position:absolute;left:50%;top:-22px;width:1px;height:22px;background:var(--line)}
+  .org__bus{display:none}
+  .org__row .org__node{overflow:visible;padding:24px 16px 20px}
+  .org__row .org__node + .org__node{margin-top:20px}
+  .org__row .org__node + .org__node::after{content:"";position:absolute;left:50%;top:-20px;width:1.5px;height:20px;background:#6FA5CA;transform:translateX(-50%)}
 }
 
 /* ── business ─────────────────────────────── */
@@ -440,7 +511,7 @@ body.menu-open{overflow:hidden}
 .biz__t{margin:18px 0 0;font-size:1.03rem;font-weight:750;letter-spacing:-0.025em;line-height:1.45}
 .biz__d{margin:9px 0 0;font-size:.875rem;color:var(--ink-2);line-height:1.75;word-break:keep-all}
 
-/* 원스톱 수행 프로세스 4단계 */
+/* 사업수행 원스톱 프로세스 4단계 */
 .proc{margin-top:clamp(34px,4.4vw,56px);padding-top:clamp(24px,3vw,32px);border-top:1px solid var(--line)}
 .proc__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
 .proc__title{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;display:flex;align-items:center;gap:10px}
@@ -572,6 +643,7 @@ body.menu-open{overflow:hidden}
 .loc__k{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-narrow);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ocean-2)}
 .loc__k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral)}
 .loc__name{margin:12px 0 0;font-size:1.12rem;font-weight:750;letter-spacing:-0.025em}
+.loc__dept{display:inline-flex;align-items:center;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--chip-bg);border:1px solid rgba(2,132,199,.16);color:var(--ocean);font-size:.74rem;font-weight:650;letter-spacing:-0.01em;line-height:1.45;vertical-align:2px}
 .loc__addr{margin:8px 0 0;font-size:.92rem;color:var(--ink-2);line-height:1.7;word-break:keep-all}
 .loc__bldg{margin:2px 0 0;font-size:.82rem;color:var(--ink-3)}
 .loc__link{
@@ -802,7 +874,6 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
   .loc{grid-template-columns:1fr}
   .biz{grid-template-columns:1fr}
   .form__grid{grid-template-columns:1fr}
-  .tl li{padding-bottom:20px}
 }
 @media (max-width:420px){
   .brand__logo{height:36px}
@@ -833,14 +904,15 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
   .profile{padding:10px 28px}
   .profile dt,.profile dd{font-size:.95rem;padding:15px 0}
   .lic{gap:18px}
-  .lic__card{padding:24px 28px 24px 30px}
-  .lic__t{font-size:1.06rem}
   .biz{gap:20px}
   .biz__card{padding:30px 32px}
   .biz__t{font-size:1.12rem}
   .biz__d{font-size:.93rem;line-height:1.8}
-  .tl__desc{font-size:.95rem}
-  .org__node,.org__node--top{max-width:280px;padding:16px 20px;font-size:.98rem}
+  .tl__desc{font-size:.97rem}
+  .org__node{padding:30px 20px 26px}
+  .org__name{font-size:1.16rem}
+  .org__ic{width:48px;height:48px}
+  .org__ic svg{width:27px;height:27px}
   .pj__bar{padding-bottom:20px}
   .pj__head,.pj__row{grid-template-columns:64px minmax(0,1fr) 210px 300px;gap:24px}
   .pj__head{padding:14px 12px}
@@ -966,7 +1038,7 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
 
   <div class="wrap hero__inner">
     <p class="eyebrow">Coastal &amp; Marine Environment Technology</p>
-    <h1>바다를 읽고,<br><em>항만을 설계하는 기업</em></h1>
+    <h1>현재를 읽고,<br><em>미래를 상상하는 기업</em></h1>
     <p class="hero__lead">
       항만·어항 설계부터 해양공간적합성협의까지, 2022년 설립 이후 국가 주요 항만사업의
       설계·인허가를 수행해 온 해양 엔지니어링 전문기업
@@ -1019,7 +1091,7 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
     <div class="sec-head rv">
       <div class="sec-head__label"><span>01</span>Company</div>
       <h2>회사소개</h2>
-      <p>바다와 사람이 만나는 지점의 설계<br>설계와 인허가의 원스톱 대응, 사업 초기 검토부터 관계기관 협의 완료까지 끊김 없는 수행</p>
+      <p>바다와 사람이 만나는 지점의 설계<br>사업수행의 원스톱 대응, 사업 초기 검토부터 관계기관 협의 완료까지 끊김 없는 수행</p>
     </div>
 
     <div class="about__grid">
@@ -1036,8 +1108,8 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
           협의 리스크를 사전에 차단
         </p>
         <p>
-          설계도서 한 장, 협의서 한 부가 실제 공사로 이어지는 지점까지 늘 확인
-          항만 현장의 조건을 아는 엔지니어가 끝까지 책임지는 씨앤엠테크의 방식
+          설계도서 한 장, 협의서 한 부가 실제 공사로 이어지는 지점까지 함께하는 수행<br>
+          현장의 조건을 아는 엔지니어가 끝까지 책임지는 씨앤엠테크의 방식
         </p>
       </div>
 
@@ -1057,26 +1129,29 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
       </div>
     </div>
 
-    <div class="lic rv">
-      <div class="lic__card">
-        <div class="lic__k">Engineering Business</div>
-        <div class="lic__t">엔지니어링사업(항만, 해안)</div>
-        <div class="lic__d">제 E09-006181호 · 2023.11.15 신고</div>
-      </div>
-      <div class="lic__card">
-        <div class="lic__k">Research Service</div>
-        <div class="lic__t">학술·연구용역</div>
-        <div class="lic__d">등록 제1169호 · 2024.01.03 등록</div>
-      </div>
-      <div class="lic__card">
-        <div class="lic__k">Certification</div>
-        <div class="lic__t">중소기업 확인 [소기업(소상공인)]</div>
-        <div class="lic__d">2025.04.01 확인</div>
+    <div class="licwrap rv">
+      <h3 class="lic__title">등록 · 면허<span>LICENSES &amp; REGISTRATION</span></h3>
+      <div class="lic">
+        <div class="lic__card">
+          <div class="lic__k">Engineering Business</div>
+          <div class="lic__t">엔지니어링사업(항만, 해안)</div>
+          <div class="lic__d">제 E09-006181호 · 2023.11.15 신고</div>
+        </div>
+        <div class="lic__card">
+          <div class="lic__k">Research Service</div>
+          <div class="lic__t">학술·연구용역</div>
+          <div class="lic__d">등록 제1169호 · 2024.01.03 등록</div>
+        </div>
+        <div class="lic__card">
+          <div class="lic__k">Certification</div>
+          <div class="lic__t">중소기업 확인 [소기업(소상공인)]</div>
+          <div class="lic__d">2025.04.01 확인</div>
+        </div>
       </div>
     </div>
 
     <div class="tl rv">
-      <h3 class="tl__title">회사연혁</h3>
+      <h3 class="tl__title">회사연혁<span>HISTORY</span></h3>
       <ol>
         <li><div class="tl__date">2022.01.17</div><div class="tl__desc">주식회사 씨앤엠테크 설립</div></li>
         <li><div class="tl__date">2023.10.23</div><div class="tl__desc">본사 이전 (인천 송도)</div></li>
@@ -1087,16 +1162,39 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
     </div>
 
     <div class="org rv">
-      <h3 class="org__title">조직도</h3>
+      <h3 class="org__title">조직도<span>ORGANIZATION</span></h3>
       <div class="org__chart">
-        <div class="org__top"><div class="org__node org__node--top">대표이사</div></div>
-        <div class="org__trunk" aria-hidden="true"></div>
-        <div class="org__bus" aria-hidden="true"></div>
-        <div class="org__leads" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="org__top">
+          <div class="org__ceo">
+            <span class="org__badge">CHIEF EXECUTIVE OFFICER</span>
+            <b>대표이사</b>
+          </div>
+        </div>
+        <div class="org__stem" aria-hidden="true"></div>
+        <div class="org__bus" aria-hidden="true"><i></i><i></i><i></i><span></span><span></span><span></span></div>
         <div class="org__row">
-          <div class="org__node">경영지원본부</div>
-          <div class="org__node">해양사업부<small>설계 · 인허가</small></div>
-          <div class="org__node">기술연구소</div>
+          <article class="org__node">
+            <span class="org__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 8.8h16.4v10.4H3.8z"/><path d="M9 8.8V6.6h6v2.2"/><path d="M3.8 13.4h16.4"/><path d="M10.4 13.4v1.8h3.2v-1.8"/></svg>
+            </span>
+            <div class="org__en">MANAGEMENT SUPPORT</div>
+            <h4 class="org__name">경영지원본부</h4>
+          </article>
+          <article class="org__node org__node--mid">
+            <span class="org__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.4" r="1.9"/><path d="M12 7.3v12"/><path d="M7.6 10.6h8.8"/><path d="M4.6 15.2c0 3 3.3 4.9 7.4 4.9s7.4-1.9 7.4-4.9"/></svg>
+            </span>
+            <div class="org__en">MARINE BUSINESS DIVISION</div>
+            <h4 class="org__name">해양사업부</h4>
+            <div class="org__role">설계 · 인허가</div>
+          </article>
+          <article class="org__node">
+            <span class="org__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 3.8h5.2"/><path d="M10.6 3.8v6.2l-4 7.6a1.9 1.9 0 0 0 1.7 2.8h7.4a1.9 1.9 0 0 0 1.7-2.8l-4-7.6V3.8"/><path d="M7.9 15.4h8.2"/></svg>
+            </span>
+            <div class="org__en">RESEARCH INSTITUTE</div>
+            <h4 class="org__name">기술연구소</h4>
+          </article>
         </div>
       </div>
     </div>
@@ -1192,7 +1290,7 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
 
     <div class="proc rv">
       <div class="proc__head">
-        <h3 class="proc__title">원스톱 수행 프로세스</h3>
+        <h3 class="proc__title">사업수행 원스톱 프로세스</h3>
         <p class="proc__lead">입지 검토부터 인허가 완료까지 네 단계로 한 흐름 대응</p>
       </div>
       <ol class="proc__list">
@@ -1313,7 +1411,7 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
           </svg>
         </span>
         <div class="loc__k">Head Office · 본사</div>
-        <h3 class="loc__name">인천 송도</h3>
+        <h3 class="loc__name">인천 송도 <span class="loc__dept">경영지원본부</span></h3>
         <p class="loc__addr">인천광역시 연수구 센트럴로 313, C동 2301호</p>
         <p class="loc__bldg">송도씨워크인테라스한라</p>
         <a class="loc__link" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%97%B0%EC%88%98%EA%B5%AC%20%EC%84%BC%ED%8A%B8%EB%9F%B4%EB%A1%9C%20313" target="_blank" rel="noopener noreferrer">
@@ -1339,7 +1437,7 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
           </svg>
         </span>
         <div class="loc__k">Branch · 지사</div>
-        <h3 class="loc__name">경기 안양 평촌</h3>
+        <h3 class="loc__name">경기 안양 평촌 <span class="loc__dept">해양사업부</span></h3>
         <p class="loc__addr">경기도 안양시 동안구 흥안대로 427번길 57-2, A동 1303호</p>
         <p class="loc__bldg">평촌아이에스비즈타워</p>
         <a class="loc__link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%ED%9D%A5%EC%95%88%EB%8C%80%EB%A1%9C%20427%EB%B2%88%EA%B8%B8%2057-2" target="_blank" rel="noopener noreferrer">
@@ -1367,8 +1465,8 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
           <div class="cinfo__row"><dt>대표전화</dt><dd data-c="tel"><span class="pending">확인 중</span></dd></div>
           <div class="cinfo__row"><dt>이메일</dt><dd data-c="email"><span class="pending">확인 중</span></dd></div>
           <div class="cinfo__row"><dt>팩스</dt><dd data-c="fax"><span class="pending">확인 중</span></dd></div>
-          <div class="cinfo__row"><dt>본사</dt><dd>인천광역시 연수구 센트럴로 313, C동 2301호<span class="sub">송도씨워크인테라스한라</span></dd></div>
-          <div class="cinfo__row"><dt>지사</dt><dd>경기도 안양시 동안구 흥안대로 427번길 57-2, A동 1303호<span class="sub">평촌아이에스비즈타워</span></dd></div>
+          <div class="cinfo__row"><dt>본사</dt><dd>인천광역시 연수구 센트럴로 313, C동 2301호<span class="sub">송도씨워크인테라스한라 · 경영지원본부</span></dd></div>
+          <div class="cinfo__row"><dt>지사</dt><dd>경기도 안양시 동안구 흥안대로 427번길 57-2, A동 1303호<span class="sub">평촌아이에스비즈타워 · 해양사업부</span></dd></div>
           <div class="cinfo__row"><dt>사업자등록번호</dt><dd>388-88-02250<span class="sub">대표이사 김남현</span></dd></div>
           <div class="cinfo__row"><dt>회사소개서</dt><dd>
             <a href="(주)씨앤엠테크_회사소개서.pdf" download>PDF 내려받기</a>
