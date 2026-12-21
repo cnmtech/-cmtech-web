@@ -657,6 +657,14 @@ body.menu-open{overflow:hidden}
 
 /* ── location ─────────────────────────────── */
 .loc{display:grid;gap:clamp(14px,2vw,20px);grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(26px,3vw,38px)}
+.loc__col{display:flex;flex-direction:column;gap:clamp(10px,1.2vw,14px);min-width:0}
+.loc__map{
+  position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:#DCEFF8;
+  aspect-ratio:16/9;min-height:230px;
+  box-shadow:0 1px 2px rgba(7,45,70,.04), 0 18px 34px -30px rgba(7,45,70,.55);
+}
+.loc__map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media (max-width:560px){.loc__map{aspect-ratio:4/3;min-height:210px}}
 .loc__card{
   position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:16px;
   padding:clamp(22px,3vw,30px);overflow:hidden;
@@ -703,29 +711,6 @@ body.menu-open{overflow:hidden}
 .loc__row--way dd{color:var(--ink-2);font-weight:500}
 .loc__row--way dd b{color:var(--ink);font-weight:650}
 .loc__sub{display:inline-block;margin-left:4px;color:var(--ink-3);font-size:.8rem;font-weight:500;white-space:nowrap}
-/* 방문 상담 안내 바 */
-.visitbar{
-  position:relative;margin-top:clamp(16px,1.8vw,20px);overflow:hidden;
-  display:flex;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,40px);
-  padding:clamp(20px,2.2vw,25px) clamp(22px,3vw,38px) clamp(20px,2.2vw,25px) clamp(26px,3.2vw,42px);
-  border-radius:16px;border:1px solid rgba(2,132,199,.18);
-  background:
-    radial-gradient(60% 140% at 100% 0%,rgba(56,189,248,.16),rgba(56,189,248,0) 62%),
-    linear-gradient(120deg,#FFFFFF 0%,#F1FAFF 100%);
-  box-shadow:0 1px 2px rgba(7,45,70,.04),0 20px 38px -32px rgba(7,45,70,.6);
-}
-.visitbar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--ocean-2),var(--aqua))}
-.visitbar::after{
-  content:"";position:absolute;right:-46px;top:-56px;width:180px;height:180px;border-radius:50%;
-  border:1px solid rgba(14,165,233,.16);pointer-events:none;
-}
-.visitbar__text{position:relative;z-index:1;min-width:0}
-.visitbar__k{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-narrow);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ocean-2)}
-.visitbar__k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral)}
-.visitbar__t{margin:8px 0 0;font-size:clamp(1.08rem,1.5vw,1.3rem);font-weight:750;letter-spacing:-.025em;color:#092E49}
-.visitbar__d{margin:8px 0 0;font-size:.92rem;line-height:1.7;color:var(--ink-2);word-break:keep-all}
-.visitbar__btn{position:relative;z-index:1;flex:0 0 auto;white-space:nowrap;padding:15px 28px}
-
 /* ── contact ──────────────────────────────── */
 .contact{
   position:relative;overflow:hidden;color:var(--ink);
@@ -841,9 +826,16 @@ body.menu-open{overflow:hidden}
 /* 푸터 로고: 흰 배경 필 없이, 화이트/라이트 전용 로고(logo-kr-white)를 투명 배경 그대로 다크 네이비 위에 얹음 */
 .foot .brand{display:inline-flex;align-items:center}
 .foot .brand__logo{height:40px;filter:none}
-.foot__info{font-size:.79rem;line-height:2;text-align:right;color:rgba(208,231,246,.8)}
-.foot__info span{display:inline-block;margin-left:14px}
-.foot__info span:first-child{margin-left:0}
+.foot__info{display:flex;flex-direction:column;gap:12px;align-items:flex-end;min-width:0;text-align:right}
+.foot__contact{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:flex-end;align-items:baseline}
+.foot__contact span{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
+.foot__contact em{font-style:normal;font-size:.72rem;letter-spacing:.08em;color:rgba(163,205,231,.82)}
+.foot__contact a,.foot__contact b{color:#EAF6FF;font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.foot__contact a{border-bottom:1px solid rgba(125,211,252,.4);padding-bottom:1px;transition:border-color .2s,color .2s}
+.foot__contact a:hover{border-color:#8FDCFF;color:#8FDCFF}
+.foot__addr{font-size:.79rem;line-height:2;color:rgba(208,231,246,.8)}
+.foot__addr span{display:inline-block;margin-left:14px}
+.foot__addr span:first-child{margin-left:0}
 .foot__bottom{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-top:20px;font-size:.75rem;color:rgba(198,223,240,.78)}
 .foot__prompt{
   display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
@@ -852,8 +844,9 @@ body.menu-open{overflow:hidden}
 }
 .foot__prompt:hover{background:rgba(255,255,255,.15);border-color:rgba(160,220,250,.6);color:#E6F6FF}
 @media (max-width:820px){
-  .foot__info{text-align:left}
-  .foot__info span{margin-left:0;margin-right:14px}
+  .foot__info{align-items:flex-start;text-align:left}
+  .foot__contact{justify-content:flex-start;gap:6px 18px}
+  .foot__addr span{margin-left:0;margin-right:14px}
 }
 
 /* ── 플로팅 CTA ───────────────────────────── */
@@ -941,8 +934,6 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
   .sec-head__label{font-size:.875rem;letter-spacing:.16em;gap:9px}
   .sec-head__label span{font-size:.8125rem}
   .loc{grid-template-columns:1fr}
-  .visitbar{flex-direction:column;align-items:stretch;gap:18px}
-  .visitbar__btn{justify-content:center;align-self:flex-start}
   .biz{grid-template-columns:1fr}
   .form__grid{grid-template-columns:1fr}
 }
@@ -998,13 +989,12 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
   .loc__link{margin-top:10px}
   .loc__row{grid-template-columns:84px minmax(0,1fr);padding:4px 0}
   .loc__row dd{font-size:.92rem}
-  .visitbar__t{margin-top:6px}
-  .visitbar__d{font-size:.95rem;margin-top:6px}
   .contact__grid{gap:clamp(44px,4.5vw,84px)}
   .form{padding:34px 36px}
   .cinfo__row{grid-template-columns:112px minmax(0,1fr);padding:16px 0}
   .cinfo dd{font-size:.98rem}
-  .foot__info{font-size:.84rem}
+  .foot__addr{font-size:.84rem}
+  .foot__contact a,.foot__contact b{font-size:1rem}
 }
 
 /* ── 신규 요소(대표실적·프로세스·PDF) 반응형 ── */
@@ -1388,9 +1378,9 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
     <div class="pj__top4 rv">
       <article class="pjt">
         <span class="pjt__num">01</span>
-        <h3 class="pjt__t">(T/K) 부산항 진해신항 남측 방파호안</h3>
-        <p class="pjt__d">1단계 2공구 축조공사 일괄 입찰 설계 및 실시설계 수행</p>
-        <div class="pjt__meta"><span>항만 설계</span><span>2024.02 – 2025.02</span></div>
+        <h3 class="pjt__t">전국 국가어항 개발계획 수정계획</h3>
+        <p class="pjt__d">전국 국가어항 개발계획 수정계획 해양공간적합성협의 수행</p>
+        <div class="pjt__meta"><span>해양공간적합성협의</span><span>2026 – 2027</span></div>
       </article>
       <article class="pjt">
         <span class="pjt__num">02</span>
@@ -1400,15 +1390,15 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
       </article>
       <article class="pjt">
         <span class="pjt__num">03</span>
-        <h3 class="pjt__t">전국 국가어항 개발계획 수정계획</h3>
-        <p class="pjt__d">전국 국가어항 개발계획 수정계획 해양공간적합성협의 수행</p>
-        <div class="pjt__meta"><span>해양공간적합성협의</span><span>2026.08 – 2027</span></div>
+        <h3 class="pjt__t">(T/K) 부산항 진해신항 남측 방파호안</h3>
+        <p class="pjt__d">1단계 2공구 축조공사 일괄 입찰 설계 및 실시설계 수행</p>
+        <div class="pjt__meta"><span>항만 설계</span><span>2024 – 2025</span></div>
       </article>
       <article class="pjt">
         <span class="pjt__num">04</span>
         <h3 class="pjt__t">영덕 해상케이블카 설치사업</h3>
         <p class="pjt__d">비관리청 항만개발사업 허가 및 승인, 해역이용협의 등 인허가 용역 수행</p>
-        <div class="pjt__meta"><span>항만 인허가</span><span>2023.07 – 2024.05</span></div>
+        <div class="pjt__meta"><span>항만 인허가</span><span>2023 – 2024</span></div>
       </article>
     </div>
 
@@ -1451,6 +1441,7 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
       <p>본사 인천 송도 · 지사 경기 안양 평촌</p>
     </div>
     <div class="loc">
+      <div class="loc__col">
       <article class="loc__card rv">
         <span class="loc__plot" aria-hidden="true">
           <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1480,6 +1471,12 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
           <div class="loc__row loc__row--way"><dt>지하철</dt><dd>인천 1호선 <b>국제업무지구역</b> 5번 출구 도보 약 5분 <span class="loc__sub">315m</span></dd></div>
         </dl>
       </article>
+      <div class="loc__map">
+        <iframe src="https://maps.google.com/maps?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C+%EC%97%B0%EC%88%98%EA%B5%AC+%EC%84%BC%ED%8A%B8%EB%9F%B4%EB%A1%9C+313&hl=ko&z=16&output=embed" title="인천 송도 본사 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        
+      </div>
+      </div>
+      <div class="loc__col">
       <article class="loc__card rv">
         <span class="loc__plot" aria-hidden="true">
           <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1509,18 +1506,11 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
           <div class="loc__row loc__row--way"><dt>지하철</dt><dd>4호선 <b>평촌역</b> 4번 출구 도보 약 17분 <span class="loc__sub">1.1km</span></dd></div>
         </dl>
       </article>
-    </div>
-
-    <div class="visitbar rv">
-      <div class="visitbar__text">
-        <div class="visitbar__k">Visit Consultation</div>
-        <h3 class="visitbar__t">방문 상담 안내</h3>
-        <p class="visitbar__d">사업 검토나 자료 협의가 필요하시면 방문 전 유선 또는 이메일로 일정을 잡아 주세요. 담당 엔지니어가 배석해 드립니다.</p>
+      <div class="loc__map">
+        <iframe src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84+%EC%95%88%EC%96%91%EC%8B%9C+%EB%8F%99%EC%95%88%EA%B5%AC+%ED%9D%A5%EC%95%88%EB%8C%80%EB%A1%9C+427%EB%B2%88%EA%B8%B8+57-2&hl=ko&z=16&output=embed" title="경기 안양 평촌 지사 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        
       </div>
-      <a class="btn btn--primary visitbar__btn" href="#contact">
-        문의하기
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      </div>
     </div>
   </div>
 </section>
@@ -1626,9 +1616,19 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
         </div>
       </div>
       <div class="foot__info">
-        <span>주식회사 씨앤엠테크</span><span>대표이사 김남현</span><span>사업자등록번호 388-88-02250</span><br>
-        <span>본사 인천광역시 연수구 센트럴로 313, C동 2301호</span><br>
-        <span>지사 경기도 안양시 동안구 흥안대로 427번길 57-2, A동 1303호</span>
+        <div class="foot__contact">
+          <span><em>대표전화</em><a href="tel:031-8091-3110">031-8091-3110</a></span>
+          <span><em>팩스</em><b>031-8091-3111</b></span>
+          <span><em>이메일</em>
+            <a href="mailto:cnmtech8916@naver.com">cnmtech8916@naver.com</a>
+            
+          </span>
+        </div>
+        <div class="foot__addr">
+          <span>주식회사 씨앤엠테크</span><span>대표이사 김남현</span><span>사업자등록번호 388-88-02250</span><br>
+          <span>본사 인천광역시 연수구 센트럴로 313, C동 2301호</span><br>
+          <span>지사 경기도 안양시 동안구 흥안대로 427번길 57-2, A동 1303호</span>
+        </div>
       </div>
     </div>
     <div class="foot__bottom">
@@ -1642,30 +1642,114 @@ body.view-contact .fab{opacity:0;visibility:hidden;transform:translateY(16px);po
    출처: 회사실적_(주)씨앤엠테크-22~26(년도) (2026.12.21 정리본) */
 const CATS = { design:"항만·어항 설계", permit:"항만 관련 인허가", etc:"기타" };
 const PROJECTS = [
-  /* 항만 및 어항설계 — 22건 */
-  {k:"design", n:"2021년 장흥군(수문항), 고흥군(명천항) 어촌뉴딜사업 기본 및 실시설계", p:"2022", c:"(주)연안항만엔지니어링"},
-  {k:"design", n:"부래도 관광자원화 사업 기본 및 실시설계 용역 중 항만분야", p:"2022", c:"(주)가덕이엔지"},
-  {k:"design", n:"당진-아산간 고속도로 건설공사 기본 및 실시설계(제2공구)", p:"2022", c:"(주)평화엔지니어링"},
-  {k:"design", n:"부래도 관광자원화 사업 기본 및 실시설계 용역 중 항만분야 설계변경", p:"2024 – 2025", c:"(주)가덕이엔지"},
-  {k:"design", n:"(T/K)부산항 진해신항 남측 방파호안(1단계 2공구) 축조공사 기본설계", p:"2024", c:"(주)연안항만엔지니어링"},
-  {k:"design", n:"오이도항 해수취수시설 설치공사 실시설계용역", p:"2024", c:"시흥시농업기술센터"},
-  {k:"design", n:"학동지구 풍수해생활권 종합정비사업 기본 및 실시설계용역", p:"2024", c:"극동엔지니어링(주)"},
-  {k:"design", n:"선두항 부잔교 구조계산서 작성 용역", p:"2024", c:"인천광역시 강화군"},
-  {k:"design", n:"24-B 고속전투주정 패키지시설사업 설계용역", p:"2024 – 2026", c:"(주)경서엔지니어링"},
-  {k:"design", n:"2025년 속초항 항만시설물 유지보수공사 실시설계용역", p:"2025", c:"(주)경원엔지니어링 건축사사무소"},
-  {k:"design", n:"송도서방등표 설치 등 6개소 실시설계용역", p:"2025", c:"항만이앤지"},
-  {k:"design", n:"부산항 진해신항 컨테이너부두 1-1단계(1공구) 축조공사 T/K 설계용역 중 연도해양문화공간", p:"2025", c:"(주)연안항만엔지니어링"},
-  {k:"design", n:"산포오산(지방도917호선) 자연재해위험개선지구 정비사업 및 울진군 골장항 어촌신활력증진사업 기본계획 및 시행계획 수립용역 중 설계지원", p:"2025", c:"(주)건일이엔지"},
-  {k:"design", n:"주전 연안재해 방지시설 보강사업 실시설계 용역 중 항만분야 설계지원", p:"2025 – 2026", c:"(주)청목"},
-  {k:"design", n:"다대포항 정비공사 기본 및 실시설계용역 중 구조물설계 용역", p:"2025", c:"(주)연안항만엔지니어링"},
-  {k:"design", n:"부산항 진해신항 컨테이너부두(1-1단계) 축조공사 중 구조물분야 기본 및 실시설계", p:"2025", c:"(주)연안항만엔지니어링"},
-  {k:"design", n:"군산항 제2준설토 투기장(2공구) 축조공사 기본설계 용역", p:"2025 – 2026", c:"(주)연안항만엔지니어링"},
+  /* 최근 시작연도 우선 정렬 · 같은 해는 종료연도 내림차순 → 분류·원래 순서 */
+  {k:"etc", n:"지방어항(초전항) 개발계획 수립 및 실시설계용역 중 해양조사", p:"2026 – 2029", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"전국 국가어항 개발계획 수정계획 수립용역(동남해권) 중 해양공간적합성 협의", p:"2026 – 2027", c:"(주)아라기술"},
+  {k:"permit", n:"해운대구 송정지구 연안정비사업 기본 및 실시설계용역 중 해양공간적합성 협의보고서 작성 및 협의", p:"2026 – 2027", c:"(주)아라기술"},
+  {k:"permit", n:"전국 국가어항 개발계획 수정계획 수립용역(서남해권) 중 해양공간적합성 협의", p:"2026 – 2027", c:"(주)세광종합기술단"},
+  {k:"permit", n:"전국 국가어항 개발계획 수정계획 수립용역(서남해권)", p:"2026 – 2027", c:"(주)수성엔지니어링"},
+  {k:"permit", n:"포항 영일대지구 연안정비사업 기본 및 실시설계용역 중 해양공간적합성 협의", p:"2026 – 2027", c:"(주)세광종합기술단"},
+  {k:"permit", n:"낙동강하구 어선통항로 준설사업(5차) 간이해양이용협의 용역", p:"2026 – 2027", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"개야도항 정비공사 기본 및 실시설계용역 중 해양공간 적합성 협의", p:"2026 – 2027", c:"(주)아라기술"},
+  {k:"etc", n:"국가어항 신규지정 율포항 기본설계용역 중 해양조사", p:"2026 – 2027", c:"(주)연안항만엔지니어링"},
+  {k:"etc", n:"광양항 제품부두 전면항로 준설공사 기본 및 실시설계 용역 중 항로 타당성 검토", p:"2026 – 2027", c:"한국지방재정학회"},
+  {k:"etc", n:"CLEAN 국가어항(신수항, 욕지항) 조성사업 기본 및 실시설계용역 중 수치모형실험", p:"2026 – 2027", c:"(주)건일이엔지"},
   {k:"design", n:"대본항 정비사업 실시설계용역 중 실시설계", p:"2026", c:"(주)아라기술"},
   {k:"design", n:"소규모어항(죽암,학포) 정비사업 실시설계용역 중 실시설계(일괄수행)", p:"2026", c:"(주)씨컴"},
   {k:"design", n:"군산항 제2준설토 투기장(2공구) 축조공사 실시설계 용역", p:"2026", c:"(주)연안항만엔지니어링"},
   {k:"design", n:"미국 필리조선소 증설 공사 보완 설계 용역 중 항만지원", p:"2026", c:"(주)한국종합기술"},
   {k:"design", n:"중곡지구 풍수해생활권 종합정비사업중 해안재해 실시설계(수치모형실험 등 포함)", p:"2026", c:"(주)연안항만엔지니어링"},
-  /* 항만 관련 인허가 — 71건 */
+  {k:"permit", n:"당진 해상풍력 설치지원항 개발 기술검토 및 인·허가 사전점검 용역 중 해양공간적합성협의", p:"2026", c:"(주)세광종합기술단"},
+  {k:"permit", n:"궁평리지구 연안정비사업 기본 및 실시설계용역 중 해양공간적합성 협의", p:"2026", c:"(주)건일이엔지"},
+  {k:"permit", n:"포항 모포지구 연안정비사업 기본 및 실시설계용역 중 해양공간적합성 협의서 작성 용역", p:"2026", c:"(주)아라기술"},
+  {k:"permit", n:"강화외성 용두돈대 해안침식 방지간이해양이용협의 용역", p:"2026", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"영덕 백석~고래불지구 연안정비사업 기본 및 실시설계용역 중 해양공간적합성협의", p:"2026", c:"(주)아라기술"},
+  {k:"permit", n:"당진 양곡 자동화부두 조성사업 중 해양공간적합성협의 용역", p:"2026", c:"(주)한국항만기술단"},
+  {k:"etc", n:"부산항 진해신항(1단계) 준설공사 실시설계용역 중 준설토 투기장(4구역) 사전타당성검토", p:"2026", c:"(주)건일이엔지"},
+  {k:"etc", n:"국가어항 신규지정 율포항 수치모형실험 및 기초조사용역", p:"2026", c:"(주)연안항만엔지니어링"},
+  {k:"etc", n:"광양항 제품부두 전면항로 준설공사 기본 및 실시설계 용역 중 항로 타당성 검토", p:"2026", c:"재단법인 영해문화유산연구원"},
+  {k:"permit", n:"JK중공업 공유수면매립사업 설계용역 중 해양공간적합성협의 부문", p:"2025 – 2027", c:"(주)유신"},
+  {k:"design", n:"주전 연안재해 방지시설 보강사업 실시설계 용역 중 항만분야 설계지원", p:"2025 – 2026", c:"(주)청목"},
+  {k:"design", n:"군산항 제2준설토 투기장(2공구) 축조공사 기본설계 용역", p:"2025 – 2026", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"제4차(2021~2030) 전국 연안항 기본계획 수정계획 수립용역 중 해양공간적합성협의 용역", p:"2025 – 2026", c:"(주)아라기술"},
+  {k:"permit", n:"제4차(2021~2030) 전국 연안항 기본계획 수정계획 수립용역 중 해양공간적합성협의", p:"2025 – 2026", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"제4차(2021~2030) 전국 연안항 기본계획 수정계획 수립용역 중 해양공간적합성협의 용역", p:"2025 – 2026", c:"(주)한국항만기술단"},
+  {k:"permit", n:"제4차(2021~2030) 전국 연안항 기본계획 수정계획 수립용역 국내설계", p:"2025 – 2026", c:"(주)건화"},
+  {k:"permit", n:"성산포항 진입도로 확장공사 공유수면매립 반영 및 해양공간적합성협의", p:"2025 – 2026", c:"(주)제이피엠"},
+  {k:"permit", n:"송정아이 대관람차 건립공사 중 각종 조사 및 공유수면점용사용 인허가 용역 중 해양이용협의", p:"2025 – 2026", c:"(주)에이치디이앤씨"},
+  {k:"permit", n:"인천항 남항 모래부두 기본계획수립 타당성 검토용역 중 해양공간적합성협의", p:"2025 – 2026", c:"(주)한국항만기술단"},
+  {k:"permit", n:"해양경찰정비창 부선거 설치공사 중 해양이용협의 및 해양환경영향조사 용역", p:"2025 – 2026", c:"(주)더원이앤씨"},
+  {k:"permit", n:"성산포항 진입도로 확장공사 공유수면매립 반영 및 해양공간적합성협의", p:"2025 – 2026", c:"(주)한국항만기술단"},
+  {k:"permit", n:"남산포항 어항시설 개선사업 간이해양이용협의 용역", p:"2025 – 2026", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"해남 영전항 지방어항 건설사업 기본 및 실시설계 용역 중 해양공간적합성 보고서 작성 및 협의", p:"2025 – 2026", c:"(주)건일이엔지"},
+  {k:"permit", n:"부산신항 해양공간적합성협의 보고서 작성 용역", p:"2025 – 2026", c:"(주)세이프텍리서치"},
+  {k:"permit", n:"대한조선 및 해양조선 선가대 연장공사 간이해양이용협의 용역", p:"2025 – 2026", c:"(주)더원이엔씨"},
+  {k:"permit", n:"안산시 행낭곡항 어항개발계획 변경 해양공간적합성협의 보고서 작성 용역", p:"2025 – 2026", c:"(주)건우기술단"},
+  {k:"etc", n:"보령화력 제3 연료하역부두 축조공사 사후평가 용역", p:"2025 – 2026", c:"(주)성월"},
+  {k:"etc", n:"영광 안마 해상풍력 해상레이더타워 간이해양이용협의 용역 중 수치모형실험", p:"2025 – 2026", c:"(주)한국종합기술"},
+  {k:"etc", n:"양평군 환경교육선 운영사업 기본 및 실시설계 건설사업관리용역", p:"2025 – 2026", c:"(주)티에스케이"},
+  {k:"etc", n:"안흥외항 계류시설 등 확충공사 사전설계도서검토 중 설계도서 검토 및 보고서", p:"2025 – 2026", c:"(주)연안항만엔지니어링"},
+  {k:"etc", n:"평택당진항 서부두 잡화부두 2선석 개발사업 실시설계 건설사업관리용역", p:"2025 – 2026", c:"(주)티에스케이"},
+  {k:"design", n:"2025년 속초항 항만시설물 유지보수공사 실시설계용역", p:"2025", c:"(주)경원엔지니어링 건축사사무소"},
+  {k:"design", n:"송도서방등표 설치 등 6개소 실시설계용역", p:"2025", c:"항만이앤지"},
+  {k:"design", n:"부산항 진해신항 컨테이너부두 1-1단계(1공구) 축조공사 T/K 설계용역 중 연도해양문화공간", p:"2025", c:"(주)연안항만엔지니어링"},
+  {k:"design", n:"산포오산(지방도917호선) 자연재해위험개선지구 정비사업 및 울진군 골장항 어촌신활력증진사업 기본계획 및 시행계획 수립용역 중 설계지원", p:"2025", c:"(주)건일이엔지"},
+  {k:"design", n:"다대포항 정비공사 기본 및 실시설계용역 중 구조물설계 용역", p:"2025", c:"(주)연안항만엔지니어링"},
+  {k:"design", n:"부산항 진해신항 컨테이너부두(1-1단계) 축조공사 중 구조물분야 기본 및 실시설계", p:"2025", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"사천시 어항개발계획 수립용역(미룡항, 선전항, 저도항) 중 해양공간적합성 협의 용역", p:"2025", c:"(주)에이치디이앤씨"},
+  {k:"permit", n:"성산포항 진입도로 확장공사 공유수면매립 반영 및 해양공간적합성협의", p:"2025", c:"(주)유신"},
+  {k:"permit", n:"대한조선 및 해양조선 선가대 연장공사 인허가 및 설계용역", p:"2025", c:"대한조선(주)"},
+  {k:"etc", n:"남산포항 어항시설 개선사업 수치모형실험 용역", p:"2025", c:"인천광역시 강화군"},
+  {k:"etc", n:"양포·저동항 정비사업 기본 및 실시설계용역 중 해수교환율 실험", p:"2025", c:"(주)건일이엔지"},
+  {k:"design", n:"24-B 고속전투주정 패키지시설사업 설계용역", p:"2024 – 2026", c:"(주)경서엔지니어링"},
+  {k:"permit", n:"제4차 전국무역항 기본계획 수정계획 수립용역 중 해양공간적합성협의", p:"2024 – 2026", c:"(주)오션그래픽"},
+  {k:"permit", n:"전라남도 무안군 인근 해역 간이해역이용협의 용역", p:"2024 – 2026", c:"한국공간정보(주)"},
+  {k:"permit", n:"여수시 봉통항·임포항 어촌신활력증진사업 기본계획 및 실시설계 중 간이해역이용협의 용역", p:"2024 – 2026", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"24-B 고속전투주정 패키지시설사업 설계용역 중 해양공간적합성검토", p:"2024 – 2026", c:"(주)건우기술단"},
+  {k:"design", n:"부래도 관광자원화 사업 기본 및 실시설계 용역 중 항만분야 설계변경", p:"2024 – 2025", c:"(주)가덕이엔지"},
+  {k:"permit", n:"미루지항 선착장 정비 간이해역이용협의 용역", p:"2024 – 2025", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"서귀포시 대평포구 어촌신활력증진사업 기본계획 및 실시설계 용역 중 해역이용협의", p:"2024 – 2025", c:"(유)해광이엔지"},
+  {k:"permit", n:"국가어항(거진, 금진, 궁촌) 퇴적방지 시설사업 기본 및 실시설계 중 해양공간적합성평가용역", p:"2024 – 2025", c:"(주)혜인이엔씨"},
+  {k:"permit", n:"금음항·하서항 어촌신활력증진사업 기본 및 실시설계 용역 중 해양공간적합성협의 용역", p:"2024 – 2025", c:"(주)아라기술"},
+  {k:"permit", n:"삼척 항만시설지정 인허가 용역 중 예인선 접안시설 설치 간이해역이용협의서 작성용역", p:"2024 – 2025", c:"(주)에이치디이앤씨"},
+  {k:"permit", n:"잠시 살아보는 숲속마을 조성사업 일반해역이용협의 및 공간적합성협의 용역 중 해양공간적합성협의 용역", p:"2024 – 2025", c:"(주)아라기술"},
+  {k:"permit", n:"지방어항(나사항 외 1개소) 개발계획수립(변경) 해양공간적합성협의 용역", p:"2024 – 2025", c:"(주)청목"},
+  {k:"permit", n:"왕산항 어항개발계획수립 해양공간적합성협의", p:"2024 – 2025", c:"(주)씨엔와이저"},
+  {k:"permit", n:"선두항 부잔교 설치공사 간이해역이용협의 용역", p:"2024 – 2025", c:"(주)연안항만엔지니어링"},
+  {k:"etc", n:"여수구항 종화동 수제선 정비공사(2단계) 기본 및 실시설계용역 외 2개소 해양물리조사", p:"2024 – 2025", c:"(주)연안항만엔지니어링"},
+  {k:"etc", n:"투발루 ODA사업 시공계획서 작성 용역", p:"2024 – 2025", c:"(주)씨에이파트너스"},
+  {k:"etc", n:"양포·저동항 정비사업 기본 및 실시설계용역 중 양포항 수치모형실험", p:"2024 – 2025", c:"(주)건일이엔지"},
+  {k:"etc", n:"한화엔진 수역시설(접안장,선회장,항로) 개발준설공사 설계도서 작성 및 인허가도서 작성 중 해양물리조사", p:"2024 – 2025", c:"(주)연안항만엔지니어링"},
+  {k:"design", n:"(T/K)부산항 진해신항 남측 방파호안(1단계 2공구) 축조공사 기본설계", p:"2024", c:"(주)연안항만엔지니어링"},
+  {k:"design", n:"오이도항 해수취수시설 설치공사 실시설계용역", p:"2024", c:"시흥시농업기술센터"},
+  {k:"design", n:"학동지구 풍수해생활권 종합정비사업 기본 및 실시설계용역", p:"2024", c:"극동엔지니어링(주)"},
+  {k:"design", n:"선두항 부잔교 구조계산서 작성 용역", p:"2024", c:"인천광역시 강화군"},
+  {k:"permit", n:"해경정비창 부선거도교 설치공사 설계용역 중 간이해역이용협의", p:"2024", c:"(주)에이스이앤지"},
+  {k:"permit", n:"2024년 복합다기능 부잔교 설치공사(남산포항) 간이해역이용협의", p:"2024", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"2022년 어촌뉴딜300사업(고봉포) 해양공간적합성협의용역", p:"2024", c:"옹진군청"},
+  {k:"permit", n:"진두항 해상공영주차장 조성공사 해양공간적합성 협의용역", p:"2024", c:"옹진군청"},
+  {k:"permit", n:"울진군 어항개발계획(울진항 외 2개소) 해양공간적합성 보고서 작성 및 협의 용역", p:"2024", c:"(주)아라기술"},
+  {k:"etc", n:"주요항만 표준단면 선정과 지진해석 연구", p:"2024", c:"한국해양과학기술원"},
+  {k:"permit", n:"선두항~동검도간 갯골 정비사업 해역이용협의용역", p:"2023 – 2026", c:"(주)더원이엔씨"},
+  {k:"permit", n:"영덕해상케이블카 설치사업 중 인허가 용역 (비관리청 항만개발사업 허가 및 승인, 해역이용협의 등)", p:"2023 – 2025", c:"(주)일신이앤씨"},
+  {k:"permit", n:"부산항 진해신항 컨테이너부두(1-1단계) 축조공사 기초자료조사용역 중 해역이용협의", p:"2023 – 2024", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"가덕도신공항 건설사업 타당성평가 및 기본계획 수립용역 중 해양공간적합성 협의", p:"2023 – 2024", c:"(주)연안항만엔지니어링"},
+  {k:"etc", n:"투발루 어촌뉴딜 ODA(공적개발원조)프로젝트 1차년도 사업용역 중 수치모형실험", p:"2023 – 2024", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"부잔교 설치 해역이용협의 용역", p:"2023", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"당목항 건설공사 기본설계용역 중 해양공간적합성협의", p:"2023", c:"(주)아라기술"},
+  {k:"permit", n:"장생포 울산태화호 선착장 건설을 위한 항만기본계획 반영 해양공간적합성 협의 용역", p:"2023", c:"울산정보산업진흥원장"},
+  {k:"etc", n:"해안지역 H구조물 구조검토 용역", p:"2023", c:"한국수력원자력(주) 고리원자력본부"},
+  {k:"etc", n:"설계변경도서 적정성검토", p:"2023", c:"쌍용건설㈜"},
+  {k:"permit", n:"명천항 개발계획변경 해양공간적합성협의", p:"2022 – 2024", c:"(주)에이스이앤지"},
+  {k:"etc", n:"가덕도신공항 건설사업 타당성평가 및 기본계획수립용역 중 기본계획검토 업무", p:"2022 – 2024", c:"(주)연안항만엔지니어링"},
+  {k:"permit", n:"어촌정주어항(명지항, 동선항, 녹산항)개발계획 해양공간적합성협의 용역", p:"2022 – 2023", c:"(주)연안항만엔지니어링"},
+  {k:"etc", n:"부산항 북항 파제제 축조공사 기본및실시설계 건설사업관리(설계단계)용역", p:"2022 – 2023", c:"(주)일신이앤씨"},
+  {k:"etc", n:"부산항 신항 백서(기술분야) 집필", p:"2022 – 2023", c:"(주)리컨벤션"},
+  {k:"etc", n:"양양소돌지구 연안정비 설계 건설사업관리", p:"2022 – 2023", c:"(주)일신이앤씨"},
+  {k:"etc", n:"포항영일대지구 연안정비사업 기본 및 실시설계 건설사업관리(설계VE포함)용역", p:"2022 – 2023", c:"(주)일신이앤씨"},
+  {k:"design", n:"2021년 장흥군(수문항), 고흥군(명천항) 어촌뉴딜사업 기본 및 실시설계", p:"2022", c:"(주)연안항만엔지니어링"},
+  {k:"design", n:"부래도 관광자원화 사업 기본 및 실시설계 용역 중 항만분야", p:"2022", c:"(주)가덕이엔지"},
+  {k:"design", n:"당진-아산간 고속도로 건설공사 기본 및 실시설계(제2공구)", p:"2022", c:"(주)평화엔지니어링"},
   {k:"permit", n:"연막항 어촌뉴딜사업 실시설계용역 중 해역이용협의", p:"2022", c:"(유)해광이엔지"},
   {k:"permit", n:"2021년 강진군(봉황항), 완도군(어두항), 해남군(관동항) 어촌뉴딜사업 해역이용협의", p:"2022", c:"(유)해광이엔지"},
   {k:"permit", n:"고리포 어촌뉴딜300사업 기본 및 실시설계용역 중 해역이용협의 용역", p:"2022", c:"(주)연안항만엔지니어링"},
@@ -1678,97 +1762,11 @@ const PROJECTS = [
   {k:"permit", n:"초지항 개발계획변경 해양공간적합성협의", p:"2022", c:"(주)에이스이앤지"},
   {k:"permit", n:"해군0함대 군항 준설 중 해역이용협의", p:"2022", c:"(유)해광이엔지"},
   {k:"permit", n:"여수시 금천항 어촌뉴딜 공통사업 기본 및 실시설계 용역 중 해역이용협의 용역", p:"2022", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"어촌정주어항(명지항, 동선항, 녹산항)개발계획 해양공간적합성협의 용역", p:"2022 – 2023", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"명천항 개발계획변경 해양공간적합성협의", p:"2022 – 2024", c:"(주)에이스이앤지"},
   {k:"permit", n:"수산자원연구소 해수 취수관로 보수공사 일반해역이용협의 용역", p:"2022", c:"부산광역시 수산자원연구소"},
-  {k:"permit", n:"부산항 진해신항 컨테이너부두(1-1단계) 축조공사 기초자료조사용역 중 해역이용협의", p:"2023 – 2024", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"가덕도신공항 건설사업 타당성평가 및 기본계획 수립용역 중 해양공간적합성 협의", p:"2023 – 2024", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"부잔교 설치 해역이용협의 용역", p:"2023", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"영덕해상케이블카 설치사업 중 인허가 용역 (비관리청 항만개발사업 허가 및 승인, 해역이용협의 등)", p:"2023 – 2025", c:"(주)일신이앤씨"},
-  {k:"permit", n:"당목항 건설공사 기본설계용역 중 해양공간적합성협의", p:"2023", c:"(주)아라기술"},
-  {k:"permit", n:"선두항~동검도간 갯골 정비사업 해역이용협의용역", p:"2023 – 2026", c:"(주)더원이엔씨"},
-  {k:"permit", n:"장생포 울산태화호 선착장 건설을 위한 항만기본계획 반영 해양공간적합성 협의 용역", p:"2023", c:"울산정보산업진흥원장"},
-  {k:"permit", n:"미루지항 선착장 정비 간이해역이용협의 용역", p:"2024 – 2025", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"서귀포시 대평포구 어촌신활력증진사업 기본계획 및 실시설계 용역 중 해역이용협의", p:"2024 – 2025", c:"(유)해광이엔지"},
-  {k:"permit", n:"해경정비창 부선거도교 설치공사 설계용역 중 간이해역이용협의", p:"2024", c:"(주)에이스이앤지"},
-  {k:"permit", n:"2024년 복합다기능 부잔교 설치공사(남산포항) 간이해역이용협의", p:"2024", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"국가어항(거진, 금진, 궁촌) 퇴적방지 시설사업 기본 및 실시설계 중 해양공간적합성평가용역", p:"2024 – 2025", c:"(주)혜인이엔씨"},
-  {k:"permit", n:"금음항·하서항 어촌신활력증진사업 기본 및 실시설계 용역 중 해양공간적합성협의 용역", p:"2024 – 2025", c:"(주)아라기술"},
-  {k:"permit", n:"2022년 어촌뉴딜300사업(고봉포) 해양공간적합성협의용역", p:"2024", c:"옹진군청"},
-  {k:"permit", n:"진두항 해상공영주차장 조성공사 해양공간적합성 협의용역", p:"2024", c:"옹진군청"},
-  {k:"permit", n:"울진군 어항개발계획(울진항 외 2개소) 해양공간적합성 보고서 작성 및 협의 용역", p:"2024", c:"(주)아라기술"},
-  {k:"permit", n:"삼척 항만시설지정 인허가 용역 중 예인선 접안시설 설치 간이해역이용협의서 작성용역", p:"2024 – 2025", c:"(주)에이치디이앤씨"},
-  {k:"permit", n:"제4차 전국무역항 기본계획 수정계획 수립용역 중 해양공간적합성협의", p:"2024 – 2026", c:"(주)오션그래픽"},
-  {k:"permit", n:"잠시 살아보는 숲속마을 조성사업 일반해역이용협의 및 공간적합성협의 용역 중 해양공간적합성협의 용역", p:"2024 – 2025", c:"(주)아라기술"},
-  {k:"permit", n:"전라남도 무안군 인근 해역 간이해역이용협의 용역", p:"2024 – 2026", c:"한국공간정보(주)"},
-  {k:"permit", n:"지방어항(나사항 외 1개소) 개발계획수립(변경) 해양공간적합성협의 용역", p:"2024 – 2025", c:"(주)청목"},
-  {k:"permit", n:"왕산항 어항개발계획수립 해양공간적합성협의", p:"2024 – 2025", c:"(주)씨엔와이저"},
-  {k:"permit", n:"여수시 봉통항·임포항 어촌신활력증진사업 기본계획 및 실시설계 중 간이해역이용협의 용역", p:"2024 – 2026", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"선두항 부잔교 설치공사 간이해역이용협의 용역", p:"2024 – 2025", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"사천시 어항개발계획 수립용역(미룡항, 선전항, 저도항) 중 해양공간적합성 협의 용역", p:"2025", c:"(주)에이치디이앤씨"},
-  {k:"permit", n:"제4차(2021~2030) 전국 연안항 기본계획 수정계획 수립용역 중 해양공간적합성협의 용역", p:"2025 – 2026", c:"(주)아라기술"},
-  {k:"permit", n:"제4차(2021~2030) 전국 연안항 기본계획 수정계획 수립용역 중 해양공간적합성협의", p:"2025 – 2026", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"제4차(2021~2030) 전국 연안항 기본계획 수정계획 수립용역 중 해양공간적합성협의 용역", p:"2025 – 2026", c:"(주)한국항만기술단"},
-  {k:"permit", n:"제4차(2021~2030) 전국 연안항 기본계획 수정계획 수립용역 국내설계", p:"2025 – 2026", c:"(주)건화"},
-  {k:"permit", n:"성산포항 진입도로 확장공사 공유수면매립 반영 및 해양공간적합성협의", p:"2025", c:"(주)유신"},
-  {k:"permit", n:"대한조선 및 해양조선 선가대 연장공사 인허가 및 설계용역", p:"2025", c:"대한조선(주)"},
-  {k:"permit", n:"성산포항 진입도로 확장공사 공유수면매립 반영 및 해양공간적합성협의", p:"2025 – 2026", c:"(주)제이피엠"},
-  {k:"permit", n:"송정아이 대관람차 건립공사 중 각종 조사 및 공유수면점용사용 인허가 용역 중 해양이용협의", p:"2025 – 2026", c:"(주)에이치디이앤씨"},
-  {k:"permit", n:"인천항 남항 모래부두 기본계획수립 타당성 검토용역 중 해양공간적합성협의", p:"2025 – 2026", c:"(주)한국항만기술단"},
-  {k:"permit", n:"해양경찰정비창 부선거 설치공사 중 해양이용협의 및 해양환경영향조사 용역", p:"2025 – 2026", c:"(주)더원이앤씨"},
-  {k:"permit", n:"JK중공업 공유수면매립사업 설계용역 중 해양공간적합성협의 부문", p:"2025 – 2027", c:"(주)유신"},
-  {k:"permit", n:"성산포항 진입도로 확장공사 공유수면매립 반영 및 해양공간적합성협의", p:"2025 – 2026", c:"(주)한국항만기술단"},
-  {k:"permit", n:"남산포항 어항시설 개선사업 간이해양이용협의 용역", p:"2025 – 2026", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"해남 영전항 지방어항 건설사업 기본 및 실시설계 용역 중 해양공간적합성 보고서 작성 및 협의", p:"2025 – 2026", c:"(주)건일이엔지"},
-  {k:"permit", n:"부산신항 해양공간적합성협의 보고서 작성 용역", p:"2025 – 2026", c:"(주)세이프텍리서치"},
-  {k:"permit", n:"대한조선 및 해양조선 선가대 연장공사 간이해양이용협의 용역", p:"2025 – 2026", c:"(주)더원이엔씨"},
-  {k:"permit", n:"안산시 행낭곡항 어항개발계획 변경 해양공간적합성협의 보고서 작성 용역", p:"2025 – 2026", c:"(주)건우기술단"},
-  {k:"permit", n:"24-B 고속전투주정 패키지시설사업 설계용역 중 해양공간적합성검토", p:"2024 – 2026", c:"(주)건우기술단"},
-  {k:"permit", n:"당진 해상풍력 설치지원항 개발 기술검토 및 인·허가 사전점검 용역 중 해양공간적합성협의", p:"2026", c:"(주)세광종합기술단"},
-  {k:"permit", n:"궁평리지구 연안정비사업 기본 및 실시설계용역 중 해양공간적합성 협의", p:"2026", c:"(주)건일이엔지"},
-  {k:"permit", n:"포항 모포지구 연안정비사업 기본 및 실시설계용역 중 해양공간적합성 협의서 작성 용역", p:"2026", c:"(주)아라기술"},
-  {k:"permit", n:"강화외성 용두돈대 해안침식 방지간이해양이용협의 용역", p:"2026", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"전국 국가어항 개발계획 수정계획 수립용역(동남해권) 중 해양공간적합성 협의", p:"2026 – 2027", c:"(주)아라기술"},
-  {k:"permit", n:"해운대구 송정지구 연안정비사업 기본 및 실시설계용역 중 해양공간적합성 협의보고서 작성 및 협의", p:"2026 – 2027", c:"(주)아라기술"},
-  {k:"permit", n:"영덕 백석~고래불지구 연안정비사업 기본 및 실시설계용역 중 해양공간적합성협의", p:"2026", c:"(주)아라기술"},
-  {k:"permit", n:"전국 국가어항 개발계획 수정계획 수립용역(서남해권) 중 해양공간적합성 협의", p:"2026 – 2027", c:"(주)세광종합기술단"},
-  {k:"permit", n:"전국 국가어항 개발계획 수정계획 수립용역(서남해권)", p:"2026 – 2027", c:"(주)수성엔지니어링"},
-  {k:"permit", n:"당진 양곡 자동화부두 조성사업 중 해양공간적합성협의 용역", p:"2026", c:"(주)한국항만기술단"},
-  {k:"permit", n:"포항 영일대지구 연안정비사업 기본 및 실시설계용역 중 해양공간적합성 협의", p:"2026 – 2027", c:"(주)세광종합기술단"},
-  {k:"permit", n:"낙동강하구 어선통항로 준설사업(5차) 간이해양이용협의 용역", p:"2026 – 2027", c:"(주)연안항만엔지니어링"},
-  {k:"permit", n:"개야도항 정비공사 기본 및 실시설계용역 중 해양공간 적합성 협의", p:"2026 – 2027", c:"(주)아라기술"},
-  /* 기타 — 31건 */
-  {k:"etc", n:"부산항 북항 파제제 축조공사 기본및실시설계 건설사업관리(설계단계)용역", p:"2022 – 2023", c:"(주)일신이앤씨"},
   {k:"etc", n:"해창만 수상태양광 건설공사 중 수상 부력체 설치구역 파고 및 주기분석", p:"2022", c:"다스코(주)"},
   {k:"etc", n:"고흥만 수상태양광 건설공사 중 수상 부력체 설치구역 파고 및 주기분석", p:"2022", c:"다스코(주)"},
-  {k:"etc", n:"가덕도신공항 건설사업 타당성평가 및 기본계획수립용역 중 기본계획검토 업무", p:"2022 – 2024", c:"(주)연안항만엔지니어링"},
   {k:"etc", n:"진하항 어항기본계획 변경수립 및 고시용역 중 수치모형실험", p:"2022", c:"(주)연안항만엔지니어링"},
-  {k:"etc", n:"부산항 신항 백서(기술분야) 집필", p:"2022 – 2023", c:"(주)리컨벤션"},
-  {k:"etc", n:"양양소돌지구 연안정비 설계 건설사업관리", p:"2022 – 2023", c:"(주)일신이앤씨"},
-  {k:"etc", n:"포항영일대지구 연안정비사업 기본 및 실시설계 건설사업관리(설계VE포함)용역", p:"2022 – 2023", c:"(주)일신이앤씨"},
-  {k:"etc", n:"해양지역 방호울타기 구조검토 용역", p:"2022", c:"한국수력원자력(주)"},
-  {k:"etc", n:"투발루 어촌뉴딜 ODA(공적개발원조)프로젝트 1차년도 사업용역 중 수치모형실험", p:"2023 – 2024", c:"(주)연안항만엔지니어링"},
-  {k:"etc", n:"해안지역 H구조물 구조검토 용역", p:"2023", c:"한국수력원자력(주) 고리원자력본부"},
-  {k:"etc", n:"설계변경도서 적정성검토", p:"2023", c:"쌍용건설㈜"},
-  {k:"etc", n:"여수구항 종화동 수제선 정비공사(2단계) 기본 및 실시설계용역 외 2개소 해양물리조사", p:"2024 – 2025", c:"(주)연안항만엔지니어링"},
-  {k:"etc", n:"투발루 ODA사업 시공계획서 작성 용역", p:"2024 – 2025", c:"(주)씨에이파트너스"},
-  {k:"etc", n:"양포·저동항 정비사업 기본 및 실시설계용역 중 양포항 수치모형실험", p:"2024 – 2025", c:"(주)건일이엔지"},
-  {k:"etc", n:"한화엔진 수역시설(접안장,선회장,항로) 개발준설공사 설계도서 작성 및 인허가도서 작성 중 해양물리조사", p:"2024 – 2025", c:"(주)연안항만엔지니어링"},
-  {k:"etc", n:"주요항만 표준단면 선정과 지진해석 연구", p:"2024", c:"한국해양과학기술원"},
-  {k:"etc", n:"남산포항 어항시설 개선사업 수치모형실험 용역", p:"2025", c:"인천광역시 강화군"},
-  {k:"etc", n:"양포·저동항 정비사업 기본 및 실시설계용역 중 해수교환율 실험", p:"2025", c:"(주)건일이엔지"},
-  {k:"etc", n:"보령화력 제3 연료하역부두 축조공사 사후평가 용역", p:"2025 – 2026", c:"(주)성월"},
-  {k:"etc", n:"영광 안마 해상풍력 해상레이더타워 간이해양이용협의 용역 중 수치모형실험", p:"2025 – 2026", c:"(주)한국종합기술"},
-  {k:"etc", n:"양평군 환경교육선 운영사업 기본 및 실시설계 건설사업관리용역", p:"2025 – 2026", c:"(주)티에스케이"},
-  {k:"etc", n:"안흥외항 계류시설 등 확충공사 사전설계도서검토 중 설계도서 검토 및 보고서", p:"2025 – 2026", c:"(주)연안항만엔지니어링"},
-  {k:"etc", n:"부산항 진해신항(1단계) 준설공사 실시설계용역 중 준설토 투기장(4구역) 사전타당성검토", p:"2026", c:"(주)건일이엔지"},
-  {k:"etc", n:"평택당진항 서부두 잡화부두 2선석 개발사업 실시설계 건설사업관리용역", p:"2025 – 2026", c:"(주)티에스케이"},
-  {k:"etc", n:"국가어항 신규지정 율포항 기본설계용역 중 해양조사", p:"2026 – 2027", c:"(주)연안항만엔지니어링"},
-  {k:"etc", n:"지방어항(초전항) 개발계획 수립 및 실시설계용역 중 해양조사", p:"2026 – 2029", c:"(주)연안항만엔지니어링"},
-  {k:"etc", n:"국가어항 신규지정 율포항 수치모형실험 및 기초조사용역", p:"2026", c:"(주)연안항만엔지니어링"},
-  {k:"etc", n:"광양항 제품부두 전면항로 준설공사 기본 및 실시설계 용역 중 항로 타당성 검토", p:"2026 – 2027", c:"한국지방재정학회"},
-  {k:"etc", n:"CLEAN 국가어항(신수항, 욕지항) 조성사업 기본 및 실시설계용역 중 수치모형실험", p:"2026 – 2027", c:"(주)건일이엔지"},
-  {k:"etc", n:"광양항 제품부두 전면항로 준설공사 기본 및 실시설계 용역 중 항로 타당성 검토", p:"2026", c:"재단법인 영해문화유산연구원"}
+  {k:"etc", n:"해양지역 방호울타기 구조검토 용역", p:"2022", c:"한국수력원자력(주)"}
 ];
 
 /* ── 연락처: 값이 있으면 링크로 표시됩니다 ── */
